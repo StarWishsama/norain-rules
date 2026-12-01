@@ -9,22 +9,22 @@ ipv6: false
 dns:
   follow-rule: true
   default-nameserver: #!replace
-    - 119.29.29.29
-    - 223.5.5.5
+    - tls://119.29.29.29
+    - tls://223.5.5.5
   proxy-server-nameserver: #!replace
-    - 119.29.29.29
-    - 223.5.5.5
+    - tls://119.29.29.29
+    - tls://223.5.5.5
   nameserver: #!replace
-    - https://dns.alidns.com/dns-query
-    - tls://dot.pub
+    - 'https://dns.alidns.com/dns-query#h3=true'
+    - 'tls://dot.pub#h3=true'
   nameserver-policy: #!replace
     dns.alidns.com: 223.5.5.5
     dot.pub: 119.29.29.29
     doh.pub: 119.29.29.29
     dns.pub: 119.29.29.29
     doh.360.cn: 101.198.198.198
-    cloudflare-dns.com: 1.1.1.1
-    dns.google: 8.8.8.8
+    cloudflare-dns.com: tls://1.1.1.1
+    dns.google: tls://8.8.8.8
     "+.lan": system
     "+.in-addr.arpa": system
     "cable.auth.com": system
