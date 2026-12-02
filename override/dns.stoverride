@@ -1,0 +1,171 @@
+---
+name: Stash DNS Override
+desc: 本地网络、国内厂商与境外服务的 DNS 分流
+author: StarWishsama (NoRainCity)
+category: DNS
+
+# 分流参考 https://github.com/VirgilClyne/GetSomeFries/blob/main/stoverride/DNS.stoverride
+ipv6: false
+
+dns:
+  follow-rule: true
+  default-nameserver: #!replace
+    - tls://119.29.29.29
+    - tls://223.5.5.5
+  proxy-server-nameserver: #!replace
+    - tls://119.29.29.29
+    - tls://223.5.5.5
+  nameserver: #!replace
+    - 'https://dns.alidns.com/dns-query#h3=true'
+    - tls://dot.pub
+    - system
+  nameserver-policy: #!replace
+    dns.alidns.com: 223.5.5.5
+    dot.pub: 119.29.29.29
+    doh.pub: 119.29.29.29
+    dns.pub: 119.29.29.29
+    doh.360.cn: 101.198.198.198
+    cloudflare-dns.com: tls://1.1.1.1
+    dns.google: tls://8.8.8.8
+
+    # 路由器和局域网域名使用当前网络的 DNS
+    '+.in-addr.arpa': system
+    cable.auth.com: system
+    miwifi.net: system
+    '+.id.ui.direct': system
+    '+.linksyssmartwifi.com': system
+    '+.router.asus.com': system
+    router.synology.com: system
+    sila.razer.com: system
+    routerlogin.net: system
+    orbilogin.com: system
+    mediarouter.home: system
+    tplinklogin.net: system
+    melogin.cn: system
+    falogin.cn: system
+    p.to: system
+    _hotspot_.m2m: system
+    hotspot.cslwifi.com: system
+    'geosite:private': system
+
+    # 同时命中多个集合时，优先匹配本地网络、iCloud 和境外服务
+    networking.apple: https://doh.dns.apple.com/dns-query
+    'geosite:icloud': https://doh.dns.apple.com/dns-query
+    'geosite:gfw,category-ai-!cn,category-cdn-!cn,apple':
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
+    'rule-set:Gakumas':
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
+    'rule-set:HKBANK':
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
+
+    # 国内厂商域名使用对应的公共 DNS
+    'geosite:alibaba': https://dns.alidns.com/dns-query
+    'geosite:tencent': https://doh.pub/dns-query
+    'geosite:baidu': 180.76.76.76
+    'geosite:qihoo360': https://doh.360.cn/dns-query
+    'geosite:douyin,volcengine': 180.184.1.1
+
+    # 哔哩哔哩的云厂商镜像
+    upos-sz-mirrorali.bilivideo.com: https://dns.alidns.com/dns-query
+    upos-sz-mirrorbos.bilivideo.com: 180.76.76.76
+    upos-sz-mirrorcos.bilivideo.com: https://doh.pub/dns-query
+    upos-sz-upcdntx.bilivideo.com: https://doh.pub/dns-query
+
+  fake-ip-filter: #!replace
+    - 'geosite:category-ntp'
+    - 'geosite:connectivity-check'
+    - 'geosite:private'
+    - 'geosite:category-stun'
+    - 'geosite:apple-update'
+    - time-ios.apple.com
+    - time-macos.apple.com
+    - time1.cloud.tencent.com
+    - '+.adaptive.apple.com'
+    - '+.connectivitycheck.gstatic.com'
+    - '+.networkcheck.kde.org'
+    - miwifi.net
+    - '+.id.ui.direct'
+    - '*.linksys.com'
+    - '+.linksyssmartwifi.com'
+    - '+.router.asus.com'
+    - router.synology.com
+    - sila.razer.com
+    - routerlogin.net
+    - orbilogin.com
+    - mediarouter.home
+    - tplinklogin.net
+    - melogin.cn
+    - falogin.cn
+    - p.to
+    - _hotspot_.m2m
+    - hotspot.cslwifi.com
+    - '+.srv.nintendo.net'
+    - '+.stun.playstation.net'
+    - 'xbox.*.microsoft.com'
+    - xnotify.xboxlive.com
+    - '+.ipv6.microsoft.com'
+    - '+.battlenet.com.cn'
+    - '+.wotgame.cn'
+    - '+.wggames.cn'
+    - '+.wowsgame.cn'
+    - '+.wargaming.net'
+    - proxy.golang.org
+    - 'stun.*.*'
+    - 'stun.*.*.*'
+    - '+.stun.*.*'
+    - '+.stun.*.*.*'
+    - '+.stun.*.*.*.*'
+    - '+.pvp.net'
+    - heartbeat.belkin.com
+    - swquery.apple.com
+    - lens.l.google.com
+    - '+.nflxvideo.net'
+    - '*.mcdn.bilivideo.cn'
+    - '+.media.dssott.com'
+    - '+.uu.163.com'
+    - ps.res.netease.com
+    - '+.sandai.net'
+    - '+.n0808.com'
+    - '+.3gppnetwork.org'
+    - '+.prod.s3.amazonaws.com'
+    - '+.ubi.com'
+    - '+.ubisoft.com'
+    - '+.vivox.com'
+    - '+.azureedge.net'
+    - '+.sslip.io'
+    # Google Voice
+    - '+.vlinkcloud.cn'
+    # 中国电信免密登录
+    - '+.id6.me'
+    - '+.189.cn'
+    # Apple Passkey
+    - cable.auth.com
+    - app-site-association.cdn-apple.com
+    - app-site-association.networking.apple
+    # 银行
+    - 'geosite:cmb'
+    - login-service.mobile-bank.psbc.com
+    - mobile-bank.psbc.com
+    - '+.icbc.com.cn'
+    - '+.boc.cn'
+    - '+.hsbc.com.hk'
+    - '+.hsbc.com'
+
+# 供 DNS 单独使用，和通用覆写中的同名规则集合并
+rule-providers:
+  Gakumas:
+    type: http
+    behavior: domain
+    format: text
+    path: ./Rule/Gakumas.list
+    url: https://cdn.jsdelivr.net/gh/StarWishsama/norain-rules@main/rules/gakumas.list
+    interval: 72000
+  HKBANK:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://cdn.jsdelivr.net/gh/Accademia/Additional_Rule_For_Clash@main/Bank/BankHK_Domain.yaml
+    interval: 72000
