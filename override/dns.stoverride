@@ -48,9 +48,28 @@ dns:
     hotspot.cslwifi.com: system
     'geosite:private': system
 
-    # 同时命中多个集合时，优先匹配本地网络、iCloud 和境外服务
+    # 同时命中多个集合时，优先匹配本地网络、iCloud、中文 Siri 直连和境外服务
     networking.apple: https://doh.dns.apple.com/dns-query
     'geosite:icloud': https://doh.dns.apple.com/dns-query
+    # AppleFlow: 中文 Siri 与普通话来电筛选使用国内 DNS 获取真实直连 IP，避免命中 geosite:apple
+    guzzoni.apple.com:
+      - https://dns.alidns.com/dns-query
+      - tls://dot.pub
+    '+.guzzoni.apple.com':
+      - https://dns.alidns.com/dns-query
+      - tls://dot.pub
+    '+.siri.apple.com':
+      - https://dns.alidns.com/dns-query
+      - tls://dot.pub
+    dejavu.apple.com:
+      - https://dns.alidns.com/dns-query
+      - tls://dot.pub
+    sequoia.apple.com:
+      - https://dns.alidns.com/dns-query
+      - tls://dot.pub
+    '+.smoot.apple.com':
+      - https://dns.alidns.com/dns-query
+      - tls://dot.pub
     'geosite:gfw,category-ai-!cn,category-cdn-!cn,apple':
       - https://dns.google/dns-query
       - https://cloudflare-dns.com/dns-query
@@ -145,6 +164,26 @@ dns:
     - cable.auth.com
     - app-site-association.cdn-apple.com
     - app-site-association.networking.apple
+    # AppleFlow (中文 Siri & Apple Intelligence PCC)
+    - guzzoni.apple.com
+    - '+.guzzoni.apple.com'
+    - '+.siri.apple.com'
+    - dejavu.apple.com
+    - sequoia.apple.com
+    - '+.smoot.apple.com'
+    - '+.push.apple.com'
+    - gspe1-ssl.ls.apple.com
+    - api-siri-prod.apple.com
+    - '+.issuer.apple.com'
+    - '+.ropes.apple.com'
+    - mask-api.icloud.com
+    - mask.icloud.com
+    - mask-h2.icloud.com
+    - '+.app.apple.com'
+    - '+.apple-relay.apple.com'
+    - '+.apple-relay.cloudflare.com'
+    - '+.apple-relay.fastly-edge.com'
+    - '+.apple-relay.akamaized.net'
     # 银行
     - 'geosite:cmb'
     - login-service.mobile-bank.psbc.com

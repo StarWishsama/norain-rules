@@ -436,12 +436,26 @@ rule-providers: #!replace
     behavior: classical
     format: text
     interval: 72000
+  AppleSiriDirect:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./Rule/AppleSiriDirect.yaml
+    url: https://cdn.jsdelivr.net/gh/Kianuni/AppleFlow@main/rules/clash/Siri-Direct.yaml
+    interval: 7200
   AppleAI:
     type: http
     behavior: classical
-    format: text
-    path: ./Rule/AppleAI.list
-    url: https://ruleset.skk.moe/Clash/non_ip/apple_intelligence.txt
+    format: yaml
+    path: ./Rule/AppleAI.yaml
+    url: https://cdn.jsdelivr.net/gh/Kianuni/AppleFlow@main/rules/clash/Apple-PCC.yaml
+    interval: 7200
+  AppleAIExt:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./Rule/AppleAIExt.yaml
+    url: https://cdn.jsdelivr.net/gh/Kianuni/AppleFlow@main/rules/clash/Apple-AI-Ext.yaml
     interval: 7200
   Gakumas:
     type: http
@@ -489,9 +503,11 @@ rules: #!replace
 
   - GEOIP,private,DIRECT,no-resolve
 
-  # Apple Intelligence
+  # AppleFlow: 中文 Siri 直连 + Apple Intelligence PCC（置于 apple-cn / apple 之前）
+  - RULE-SET,AppleSiriDirect,DIRECT
   - RULE-SET,AppleAI,AppleAI
 
+  - RULE-SET,AppleAIExt,AI
   - GEOSITE,category-ai-!cn,AI
   - RULE-SET,AI,AI
 
