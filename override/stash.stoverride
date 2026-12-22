@@ -501,6 +501,8 @@ rules: #!replace
   - RULE-SET,FraudTracker,AntiAD
   - RULE-SET,AntiAD,AntiAD
 
+  # SideStore OpenWrt NAT 回环
+  - IP-CIDR,10.7.0.1/32,DIRECT,no-resolve
   - GEOIP,private,DIRECT,no-resolve
 
   # AppleFlow: 中文 Siri 直连 + Apple Intelligence PCC（置于 apple-cn / apple 之前）
