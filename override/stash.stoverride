@@ -432,9 +432,9 @@ rule-providers: #!replace
     interval: 72000
   ASNCN:
     type: http
-    url: https://cdn.jsdelivr.net/gh/missuo/ASN-China@main/ASN.China.list
+    url: https://cdn.jsdelivr.net/gh/VirgilClyne/GetSomeFries@main/ruleset/ASN.China.yaml
     behavior: classical
-    format: text
+    format: yaml
     interval: 72000
   AppleSiriDirect:
     type: http
