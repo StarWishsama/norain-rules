@@ -474,6 +474,7 @@ rule-providers: #!replace
          
 rules: #!replace
   # DNS 覆写启用 follow-rule 时，按解析服务器指定出站
+  - IP-CIDR,1.12.12.12/32,DIRECT,no-resolve
   - IP-CIDR,119.29.29.29/32,DIRECT,no-resolve
   - IP-CIDR,223.5.5.5/32,DIRECT,no-resolve
   - DOMAIN,dns.alidns.com,DIRECT
